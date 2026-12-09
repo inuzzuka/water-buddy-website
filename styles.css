@@ -4,7 +4,7 @@
    ========================================================== */
 
 :root {
-  color-scheme: only light; /* see the meta tag in the HTML: no automatic dark mode */
+  color-scheme: light; /* dark mode, with its own colours, is near the bottom of this file */
   --bg: #F2F8FE;
   --white: #FFFFFF;
   --navy: #0A3D6B;
@@ -922,8 +922,11 @@ button { font: inherit; }
   body { font-size: 17px; }
   .nav__links { display: none; }
   .nav__inner { height: 66px; }
-  .wordmark { font-size: 22px; }
-  .wordmark img { width: 30px; height: 30px; }
+  .wordmark { font-size: 21px; gap: 8px; }
+  .wordmark img { width: 28px; height: 28px; }
+  .nav__actions { gap: 8px; }
+  .theme-toggle { width: 40px; height: 40px; }
+  .pill--nav { padding: 9px 16px; font-size: 14px; white-space: nowrap; }
   .hero { padding-top: 20px; }
   .hero__art { height: 500px; }
   .blob { width: 380px; height: 380px; }
@@ -974,6 +977,87 @@ button { font: inherit; }
   .daynight__knob { width: 42px; height: 42px; }
   .footer__inner { flex-direction: column; text-align: center; }
 }
+
+/* ==========================================================
+   Dark mode. theme.js sets data-theme="dark" on <html>: from the
+   header toggle, or from the phone or computer's own setting.
+   Same layout, the brand moved to night: deep navy surfaces,
+   light text, brighter blues so they still read on dark.
+   ========================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C1622;
+  --white: #142233;      /* cards and other raised surfaces */
+  --navy: #EAF3FD;       /* headings */
+  --blue: #5AAEF5;
+  --accent: #4FA6F2;
+  --body: #A6BDD4;
+  --circle: #163250;
+  --dot: #22507F;
+  --chip: #1A3350;
+  --pink: #4A2238;
+  --pink-soft: #321B2A;
+  --pink-deep: #F6B6CC;  /* text on pink */
+  --phone: #03080F;
+  --night: #03080F;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, .35);
+  --shadow-phone: 0 40px 80px rgba(0, 0, 0, .55);
+}
+[data-theme="dark"] .nav.is-scrolled {
+  background: rgba(12, 22, 34, .82);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+}
+/* solid buttons keep a deep blue so the white text stays readable */
+[data-theme="dark"] .pill--nav { background: #1A7AD4; }
+[data-theme="dark"] .pill--nav:hover { background: #2A8BE4; }
+[data-theme="dark"] .footer__bar { background: #10508F; }
+[data-theme="dark"] .play-badge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 24px rgba(0, 0, 0, .4); }
+[data-theme="dark"] .pill--ghost:hover,
+[data-theme="dark"] .card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+[data-theme="dark"] .toast,
+[data-theme="dark"] .float-card { box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+[data-theme="dark"] .mood.is-active { box-shadow: 0 22px 50px rgba(0, 0, 0, .5); }
+/* on a dark circle the red tint goes maroon, so it's lighter and gentler here */
+[data-theme="dark"] .mood { --red: #F27A95; }
+[data-theme="dark"] .mood__circle::after { opacity: calc(var(--t) * .55); }
+[data-theme="dark"] .mini-stats li + li { border-left-color: rgba(255, 255, 255, .1); }
+/* the day/night circle is already its own little sky; just deepen its shadow */
+[data-theme="dark"] .daynight__sky { box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+[data-theme="dark"] .daynight__switch [data-mode="night"][aria-pressed="true"] { background: #2B5C93; }
+
+/* hero phones show the app's own light or dark screens to match */
+[data-theme="dark"] .theme-light,
+:root:not([data-theme="dark"]) .theme-dark { display: none; }
+
+/* switching themes: theme.js grows the new theme out of the toggle as a
+   circle. Turn off the browser's default cross-fade so only the circle shows. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* the sun/moon toggle in the header */
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform .25s var(--ease), background .2s;
+}
+.theme-toggle:hover { transform: rotate(-15deg) scale(1.06); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-toggle svg { width: 21px; height: 21px; grid-area: 1 / 1; transition: opacity .3s, rotate .4s var(--ease), scale .4s var(--ease); }
+.theme-toggle__moon { fill: currentColor; }
+.theme-toggle__sun { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* light mode shows the moon ("go dark"), dark mode shows the sun */
+.theme-toggle__sun { opacity: 0; rotate: -90deg; scale: .5; }
+[data-theme="dark"] .theme-toggle__moon { opacity: 0; rotate: 90deg; scale: .5; }
+[data-theme="dark"] .theme-toggle__sun { opacity: 1; rotate: 0deg; scale: 1; color: #FFE08A; }
 
 /* Respect people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {

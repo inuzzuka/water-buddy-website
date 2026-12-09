@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WaterBuddy: the hydration tracker with a buddy</title>
   <meta name="description" content="WaterBuddy is a friendly drink tracker for Android. Log any drink in one tap, keep your streak, level up, and watch Buddy cheer you on. Coming soon to Google Play.">
-  <meta name="theme-color" content="#F2F8FE">
-  <!-- designed for light only: stops phone browsers (Chrome, Samsung Internet)
-       from auto-darkening the page and flipping its colours -->
-  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#F2F8FE"> <!-- theme.js swaps it for dark mode -->
+  <!-- the site has its own light and dark designs; saying so stops phone
+       browsers from auto-darkening the page and flipping its colours -->
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
 
   <!-- Link previews (WhatsApp, Instagram, X, iMessage...) -->
   <meta property="og:type" content="website">
@@ -42,7 +43,13 @@
         <a href="#buddy">Meet Buddy</a>
         <a href="privacy.html">Privacy</a>
       </nav>
-      <a class="pill pill--nav js-play" href="#get">Coming soon</a>
+      <div class="nav__actions">
+        <button class="theme-toggle js-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a class="pill pill--nav js-play" href="#get">Coming soon</a>
+      </div>
     </div>
   </header>
 
@@ -86,10 +93,10 @@
           <span class="dot dot--1"></span><span class="dot dot--2"></span><span class="dot dot--3"></span>
 
           <div class="phone phone--back">
-            <img src="assets/screens/journal.webp" alt="" width="540" height="1136">
+            <img class="theme-light" src="assets/screens/journal.webp" alt="" width="540" height="1136"><img class="theme-dark" src="assets/screens/dark-journal.webp" alt="" width="540" height="1136" loading="lazy">
           </div>
           <div class="phone phone--front">
-            <img src="assets/screens/home.webp" alt="" width="540" height="1136">
+            <img class="theme-light" src="assets/screens/home.webp" alt="" width="540" height="1136"><img class="theme-dark" src="assets/screens/dark-home.webp" alt="" width="540" height="1136" loading="lazy">
           </div>
 
           <div class="toast toast--1">

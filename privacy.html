@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · WaterBuddy</title>
   <meta name="description" content="WaterBuddy privacy policy: what the app stores, where, and how to delete it.">
-  <meta name="theme-color" content="#F2F8FE">
-  <!-- designed for light only: stops phone browsers (Chrome, Samsung Internet)
-       from auto-darkening the page and flipping its colours -->
-  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#F2F8FE"> <!-- theme.js swaps it for dark mode -->
+  <!-- the site has its own light and dark designs; saying so stops phone
+       browsers from auto-darkening the page and flipping its colours -->
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +39,13 @@
         <img src="assets/buddy/buddy.webp" alt="" width="36" height="36">
         WaterBuddy
       </a>
-      <a class="pill pill--nav" href="index.html">&larr; Back home</a>
+      <div class="nav__actions">
+        <button class="theme-toggle js-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a class="pill pill--nav" href="index.html">&larr; Back home</a>
+      </div>
     </div>
   </header>
 
