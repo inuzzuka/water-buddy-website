@@ -4,6 +4,7 @@
    ========================================================== */
 
 :root {
+  color-scheme: only light; /* see the meta tag in the HTML: no automatic dark mode */
   --bg: #F2F8FE;
   --white: #FFFFFF;
   --navy: #0A3D6B;
@@ -898,7 +899,22 @@ button { font: inherit; }
   .showcase__art { min-height: 640px; max-width: 600px; width: 100%; margin: 0 auto; }
   .showcase__art .phone { width: 280px; }
   .blob--lg { width: 500px; height: 500px; }
-  .step { left: 50%; transform: translateX(-50%); }
+  /* stacked layout: the giant number would hide behind the phone, so it
+     becomes a small numbered pill above the heading instead */
+  .step {
+    position: static;
+    z-index: auto;
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--blue);
+    font-size: 15px;
+    letter-spacing: .08em;
+  }
+  .step::before { content: "STEP "; }
+  .showcase--flip .step { background: var(--pink); color: var(--pink-deep); }
   .showcase + .showcase { margin-top: 70px; }
 }
 
