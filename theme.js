@@ -1,11 +1,11 @@
 /* Light / dark theme.
    Loaded in <head> (not deferred) so the right theme is set before the page
-   is drawn, with no flash of the wrong colours. Uses the choice saved from the
-   header toggle if there is one, otherwise follows the phone or computer. */
+   is drawn, with no flash of the wrong colours. The site opens in light mode;
+   dark mode is only used once someone picks it with the header toggle, and
+   that choice is remembered for their next visit. */
 (function () {
   var KEY = "wb-theme";
   var root = document.documentElement;
-  var system = window.matchMedia("(prefers-color-scheme: dark)");
 
   function saved() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -22,12 +22,7 @@
     }
   }
 
-  apply(saved() || (system.matches ? "dark" : "light"));
-
-  // If you haven't picked one yourself, keep following the device.
-  var follow = function (e) { if (!saved()) apply(e.matches ? "dark" : "light"); };
-  if (system.addEventListener) system.addEventListener("change", follow);
-  else if (system.addListener) system.addListener(follow);
+  apply(saved() === "dark" ? "dark" : "light");
 
   document.addEventListener("DOMContentLoaded", function () {
     apply(root.getAttribute("data-theme")); // label the buttons now that they exist
