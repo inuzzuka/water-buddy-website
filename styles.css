@@ -1,0 +1,967 @@
+/* ==========================================================
+   WaterBuddy landing page
+   Brand: Outfit · navy #0A3D6B · blue #0B6FC2 · accent #1A84DC
+   ========================================================== */
+
+:root {
+  --bg: #F2F8FE;
+  --white: #FFFFFF;
+  --navy: #0A3D6B;
+  --blue: #0B6FC2;
+  --accent: #1A84DC;
+  --body: #33597D;
+  --circle: #CFE6FB;
+  --dot: #9CCBF5;
+  --chip: #E3F1FD;
+  --pink: #FBDCE6;
+  --pink-soft: #FCE4EC;
+  --pink-deep: #8E2F52;
+  --phone: #0E2236;
+  --night: #0E2236;
+
+  --shadow-card: 0 6px 20px rgba(11, 95, 165, 0.10);
+  --shadow-phone: 0 40px 80px rgba(10, 61, 107, 0.25);
+  --radius: 28px;
+  --max: 1180px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--body);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* ---------- Type ---------- */
+.headline {
+  margin: 18px 0 20px;
+  font-size: clamp(64px, 9vw, 120px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+.h2 {
+  margin: 14px 0 14px;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.accent { color: var(--accent); }
+.h2 .accent { white-space: nowrap; }
+.lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: var(--body);
+}
+
+/* ---------- Wordmark ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--blue);
+}
+.wordmark img { width: 36px; height: 36px; }
+.wordmark--sm { font-size: 22px; }
+.wordmark--sm img { width: 28px; height: 28px; }
+
+/* ---------- Tags & pills ---------- */
+.tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tag--pink { background: var(--pink); color: var(--pink-deep); }
+.tag--light { background: rgba(255,255,255,.16); color: #fff; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 17px;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s;
+}
+.pill svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+}
+.pill svg .fill { fill: currentColor; stroke: none; }
+.pill--ghost {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-card);
+}
+.pill--ghost:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11,95,165,.16); }
+.pill--nav {
+  padding: 10px 20px;
+  font-size: 15px;
+  background: var(--blue);
+  color: #fff;
+}
+.pill--nav:hover { background: var(--accent); }
+
+/* ---------- Icon chip ---------- */
+.icon-chip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--blue);
+}
+.icon-chip svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-chip--pink { background: var(--pink); color: var(--pink-deep); }
+/* Filled icons taken from the app (e.g. the streak flame) */
+.icon-chip svg.solid { fill: currentColor; stroke: none; width: 20px; height: 22px; }
+.toast .icon-chip svg.solid { width: 18px; height: 20px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: background .3s, box-shadow .3s, backdrop-filter .3s;
+}
+.nav.is-scrolled {
+  background: rgba(242, 248, 254, 0.82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 rgba(11, 95, 165, 0.08);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+.nav__links { display: flex; gap: 34px; font-weight: 500; color: var(--navy); }
+.nav__links a { position: relative; }
+.nav__links a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 2px; border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .25s var(--ease);
+}
+.nav__links a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 40px 0 80px; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 40px;
+}
+.hero__copy .lead { margin-bottom: 34px; }
+
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.cta-row--center { justify-content: center; }
+
+/* Google Play style badge */
+.play-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 26px 12px 20px;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  box-shadow: 0 10px 24px rgba(10, 61, 107, 0.22);
+}
+.play-badge__logo { width: 28px; height: 30px; }
+.play-badge__text { display: flex; flex-direction: column; line-height: 1.1; }
+.play-badge__text small { font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.play-badge__text strong { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
+.play-badge:hover { transform: translateY(-2px); }
+.play-badge[aria-disabled="true"] { cursor: default; }
+.play-badge[aria-disabled="true"]::after {
+  content: "Soon";
+  position: absolute;
+  top: -10px; right: -12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--pink-deep);
+  font-size: 12px;
+  font-weight: 700;
+  transform: rotate(6deg);
+  box-shadow: 0 4px 10px rgba(142, 47, 82, .18);
+}
+
+.mini-stats {
+  display: flex;
+  gap: 34px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mini-stats li { display: flex; flex-direction: column; }
+.mini-stats strong { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+.mini-stats span { font-size: 15px; }
+
+/* Hero art */
+.hero__art {
+  position: relative;
+  height: 640px;
+}
+.blob {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  background: var(--circle);
+  transform: translate(-50%, -50%);
+}
+.blob--sm { width: 420px; height: 420px; }
+.blob--pink { background: var(--pink-soft); }
+
+.dot { position: absolute; border-radius: 50%; background: var(--dot); }
+.dot--1 { width: 22px; height: 22px; top: 8%; left: 14%; animation: bob 6s ease-in-out infinite; }
+.dot--2 { width: 14px; height: 14px; bottom: 12%; right: 8%; animation: bob 7s ease-in-out infinite reverse; }
+.dot--3 { width: 34px; height: 34px; bottom: 4%; left: 28%; opacity: .6; animation: bob 8s ease-in-out infinite; }
+
+.phone {
+  position: relative;
+  width: 280px;
+  padding: 10px;
+  border-radius: 46px;
+  background: var(--phone);
+  box-shadow: var(--shadow-phone);
+}
+.phone img { width: 100%; border-radius: 37px; }
+.phone--sm { width: 230px; border-radius: 40px; }
+.phone--sm img { border-radius: 31px; }
+
+.hero__art .phone { position: absolute; top: 50%; }
+.phone--front { left: 16%; z-index: 2; transform: translateY(-50%) rotate(-4deg); animation: float-l 7s ease-in-out infinite; }
+.phone--back  { right: 6%; z-index: 1; transform: translateY(-46%) rotate(5deg) scale(.9); animation: float-r 8s ease-in-out infinite; }
+
+.tilt-l { transform: rotate(-3deg); }
+.tilt-r { transform: rotate(3deg); }
+
+.toast {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 14px 34px rgba(11, 95, 165, 0.18);
+}
+.toast strong { display: block; color: var(--navy); font-size: 18px; font-weight: 700; line-height: 1.1; }
+.toast small { font-size: 14px; }
+.toast .icon-chip { width: 42px; height: 42px; }
+.toast .icon-chip svg { width: 21px; height: 21px; }
+.toast--1 { left: 0; top: 58%; animation: bob 5s ease-in-out infinite; }
+.toast--2 { right: 0; top: 12%; animation: bob 6s ease-in-out .8s infinite; }
+
+.buddy-bubble {
+  position: absolute;
+  z-index: 4;
+  right: 4%;
+  bottom: 2%;
+  width: 170px; height: 170px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 16px 36px rgba(142, 47, 82, 0.18);
+  cursor: pointer;
+  transition: transform .3s var(--ease);
+}
+.buddy-bubble img { width: 100%; height: 100%; transform: scale(1.15); }
+.buddy-bubble:hover { transform: scale(1.06) rotate(-4deg); }
+.buddy-bubble:active { transform: scale(.94); }
+
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes float-l { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes float-r { 0%, 100% { translate: 0 0; } 50% { translate: 0 12px; } }
+
+/* ---------- Drinks marquee ---------- */
+/* A white band: the heading centered on top, the drinks scrolling full-width
+   underneath. */
+.drinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 10px 0 20px;
+  padding: 30px 0 32px;
+  background: var(--white);
+  border-block: 1px solid var(--chip);
+}
+.drinks__intro { padding: 0 24px; text-align: center; }
+.drinks__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.drinks__sub { margin: 4px 0 0; font-size: 15px; white-space: nowrap; }
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+/* script.js adds copies of the list until the screen is always full, and sets
+   --marquee-shift to one list's width so the loop is seamless at any size. */
+.marquee__track { display: flex; width: max-content; animation: marquee var(--marquee-duration, 32s) linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__list { display: flex; gap: 14px; margin: 0; padding: 0 14px 0 0; list-style: none; }
+.drink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px 12px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--circle);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* The app's own drink icons (they draw in currentColor) */
+/* Same sizes as the app's drink picker (lib/drinks.ts): the 24-canvas outline
+   icons at 1.3x, the water glass at its own size, juice grown for its straw. */
+.drink svg { width: auto; height: 23.4px; margin: -2px 0; flex: none; color: var(--blue); }
+.drink svg[viewBox="0 0 18 20"] { height: 18px; margin: 0; }
+.drink svg[viewBox="0 -5 18 25"] { height: 22.5px; margin: -4.5px 0 0; }
+@keyframes marquee { to { transform: translateX(calc(-1 * var(--marquee-shift, 50%))); } }
+
+/* ---------- Sections ---------- */
+.section { padding: 110px 0; }
+.section--tight { padding: 40px 0; }
+/* Fades in from the page colour and back out, with no hard edges. */
+.section--tint {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--white) 12%, var(--white) 88%, var(--bg) 100%);
+}
+.section__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section__head .lead { max-width: 600px; }
+
+/* ---------- Feature cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  padding: 32px 30px 34px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(11, 95, 165, .13); }
+.card h3 { margin: 20px 0 8px; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+.card p { margin: 0; font-size: 17px; }
+
+/* ---------- Showcase ---------- */
+.container--wide { max-width: 1320px; }
+.showcase {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 70px;
+  padding: 20px 0;
+}
+.showcase + .showcase { margin-top: 30px; }
+.showcase--flip { grid-template-columns: 1fr 1.15fr; }
+.showcase--flip .showcase__art { order: 2; }
+.showcase__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 720px;
+}
+.showcase__art .phone { width: 310px; z-index: 1; }
+.blob--lg { width: 600px; height: 600px; }
+
+.showcase__copy { position: relative; z-index: 0; } /* own layer, so the step number can sit behind the text */
+.showcase__copy .h2 { font-size: clamp(40px, 5.4vw, 72px); }
+.showcase__copy .lead { font-size: clamp(18px, 1.7vw, 22px); max-width: 500px; }
+/* the step number: big and soft, sitting behind the heading */
+.step {
+  position: absolute;
+  z-index: -1;
+  top: -0.62em;
+  left: -0.06em;
+  font-size: clamp(120px, 14vw, 200px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--chip);
+  user-select: none;
+}
+.showcase--flip .step { color: var(--pink-soft); }
+
+/* Floating cards around the phones, like the toasts in the hero */
+.float-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 14px 34px rgba(11, 95, 165, 0.18);
+  white-space: nowrap;
+  animation: bob 6s ease-in-out infinite;
+}
+.float-card strong { display: block; color: var(--navy); font-size: 18px; font-weight: 700; line-height: 1.15; }
+.float-card small { font-size: 14px; }
+.float-card .icon-chip { width: 44px; height: 44px; }
+.icon-chip svg [fill="currentColor"] { stroke: none; }
+/* Log it: drinks floating around the phone */
+.fc--1 { top: 13%; left: 2%; }
+.fc--2 { top: 44%; right: 0; --bob-delay: -2s; }
+.fc--3 { bottom: 11%; left: 6%; --bob-delay: -4s; }
+/* Level up: badge, streak and a dancing Buddy */
+.fc--4 { top: 12%; right: 4%; }
+.fc--5 { bottom: 16%; right: 0; --bob-delay: -3s; }
+.float-buddy {
+  position: absolute;
+  z-index: 2;
+  bottom: 6%;
+  left: 4%;
+  width: 170px; height: 170px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 16px 36px rgba(142, 47, 82, 0.18);
+  transform: rotate(-6deg);
+}
+.float-buddy img { width: 100%; height: 100%; transform: scale(1.12); }
+/* Journal: the week's numbers */
+.fc--6 { top: 16%; right: 2%; }
+.fc--7 { top: 46%; left: 0; --bob-delay: -2.5s; }
+.fc--8 { bottom: 10%; right: 6%; --bob-delay: -4.5s; }
+
+/* ---------- Showcase entrance ----------
+   Each row plays a short scene when it scrolls into view (script.js adds
+   .is-visible): the circle pops open, the phone rises into its tilt, the big
+   number slides in, then the heading and text, and finally the floating cards
+   pop in one by one. Until then the animations wait, paused, on their first
+   frame ("backwards" fill). They use the separate scale / translate / rotate
+   properties, so they add to the elements' own transforms (the phone's tilt,
+   the circle's centring, the cards' bobbing) instead of replacing them. */
+
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+.js .scene .blob  { animation: scene-pop .9s var(--spring) backwards; }
+.js .scene .phone { animation: scene-rise 1s var(--ease) .12s backwards; }
+.js .scene .step  { animation: scene-slide 1s var(--ease) .15s backwards; }
+.js .scene .h2    { animation: scene-up .8s var(--ease) .25s backwards; }
+.js .scene .lead  { animation: scene-up .8s var(--ease) .4s backwards; }
+.js .scene .float-buddy { animation: scene-pop .8s var(--spring) .75s backwards; }
+.js .scene .float-card {
+  animation: scene-card .65s var(--spring) backwards, bob 6s ease-in-out infinite;
+  animation-delay: var(--in-delay, .5s), var(--bob-delay, 0s);
+}
+/* Wait, paused on the first frame, until the row is on screen. This must
+   come after the "animation:" shorthands above: a shorthand resets the play
+   state to running, so placed before them it would be overridden and the
+   scenes would play (unseen) as soon as the page loads. */
+.js .scene .blob,
+.js .scene .phone,
+.js .scene .step,
+.js .scene .h2,
+.js .scene .lead,
+.js .scene .float-buddy { animation-play-state: paused; }
+.js .scene .float-card { animation-play-state: paused, paused; }
+.js .scene.is-visible .blob,
+.js .scene.is-visible .phone,
+.js .scene.is-visible .step,
+.js .scene.is-visible .h2,
+.js .scene.is-visible .lead,
+.js .scene.is-visible .float-buddy { animation-play-state: running; }
+.js .scene.is-visible .float-card { animation-play-state: running, running; }
+
+/* the cards come after the circle and the phone (both divs), so the first
+   card is the 3rd div */
+.js .scene .float-card:nth-of-type(3) { --in-delay: .5s; }
+.js .scene .float-card:nth-of-type(4) { --in-delay: .68s; }
+.js .scene .float-card:nth-of-type(5) { --in-delay: .86s; }
+
+@keyframes scene-pop {
+  from { opacity: 0; scale: .4; }
+  to   { opacity: 1; scale: 1; }
+}
+@keyframes scene-rise {
+  from { opacity: 0; translate: 0 90px; rotate: 6deg; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+.js .scene.showcase--flip .phone { animation-name: scene-rise-flip; }
+@keyframes scene-rise-flip {
+  from { opacity: 0; translate: 0 90px; rotate: -6deg; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes scene-slide {
+  from { opacity: 0; translate: -60px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes scene-up {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes scene-card {
+  from { opacity: 0; scale: .55; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* ---------- Moods ---------- */
+/* Centred carousel: the Buddy in the middle is full size and opacity, and the
+   others shrink and fade with their distance from the centre. script.js sets
+   --d on each card while scrolling (0 = centred, 1 = one card away...). */
+.moods {
+  --card: 270px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* room on both ends so the first and last Buddy can sit in the middle */
+  /* the bottom is deep enough for the active card's shadow (a scroller clips
+     whatever spills out), and the negative margin keeps the arrows close */
+  padding: 30px calc(50% - var(--card) / 2) 84px;
+  margin-bottom: -50px;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.moods::-webkit-scrollbar { display: none; }
+.moods.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.moods.is-dragging img { pointer-events: none; }
+.moods:focus-visible { outline: none; }
+.moods:focus-visible .mood.is-active { outline: 3px solid var(--accent); outline-offset: 4px; }
+.mood {
+  --d: 1;
+  flex: none;
+  width: var(--card);
+  margin: 0;
+  padding: 30px 18px 28px;
+  border-radius: 32px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  scroll-snap-align: center;
+  user-select: none;
+  opacity: calc(1 - min(var(--d), 1.75) * .4);
+  scale: calc(1 - min(var(--d), 1) * .18);
+  transition: box-shadow .4s var(--ease);
+}
+.mood.is-active { box-shadow: 0 22px 50px rgba(11, 95, 165, .16); }
+.mood:not(.is-active) { cursor: pointer; }
+.mood__circle {
+  width: 200px; height: 200px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--circle);
+  display: grid;
+  place-items: center;
+  transition: transform .35s var(--ease);
+}
+.mood__circle--pink { background: var(--pink); }
+/* side Buddies turn a brand red/pink as they leave the middle (follows the swipe):
+   drain the colour, warm it with sepia, then rotate that warmth round to red */
+.mood { --t: min(var(--d), 1); --red: #E14B6C; }
+.mood__circle { position: relative; isolation: isolate; overflow: hidden; }
+/* side Buddies themselves fade a bit, so they read softer and less detailed */
+.mood__circle img { opacity: calc(1 - var(--t) * .45); }
+.mood__circle::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--red);
+  mix-blend-mode: color;   /* keeps Buddy's shading, swaps every hue for red */
+  opacity: var(--t);
+  pointer-events: none;
+}
+.mood figcaption strong { color: color-mix(in srgb, var(--red) calc(var(--t) * 100%), var(--navy)); }
+.mood figcaption span { color: color-mix(in srgb, var(--red) calc(var(--t) * 80%), var(--body)); }
+.mood.is-active:hover .mood__circle { transform: scale(1.05) rotate(-3deg); }
+.mood__circle img { width: 92%; -webkit-user-drag: none; }
+.mood figcaption strong { display: block; font-size: 24px; }
+.mood figcaption span { display: block; font-size: 16px; line-height: 1.35; }
+
+/* dots: the active one stretches into a pill */
+.moods-dots { display: flex; align-items: center; gap: 8px; }
+.moods-dots button {
+  width: 9px; height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--circle);
+  cursor: pointer;
+  transition: width .35s var(--ease), background .35s;
+}
+.moods-dots button:hover { background: var(--dot); }
+.moods-dots button[aria-selected="true"] { width: 28px; background: var(--blue); }
+
+.moods-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+  position: relative; z-index: 1; /* sits over the scroller's shadow room */
+}
+.moods-nav__btn {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--blue);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform .2s var(--ease), opacity .2s, background .2s;
+}
+.moods-nav__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.moods-nav__btn:hover { background: var(--chip); transform: scale(1.06); }
+.moods-nav__btn:disabled { opacity: .35; cursor: default; transform: none; background: var(--white); }
+
+/* ---------- Day & night wipe ---------- */
+/* --pos is where dark mode starts, from the left of the screen (100% = all light).
+   Registered so it can animate when the Light/Dark buttons are pressed. */
+@property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.daynight {
+  --pos: 50%;
+  --phone-w: 300px;
+  --sky: 580px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 700px;
+  margin-top: 30px;
+  transition: --pos .8s var(--ease);
+}
+.daynight.is-instant { transition: none; }
+/* the circle splits into day and night along with the screen */
+.daynight__sky {
+  /* night sweeps across the whole circle. The blend is 50% wide, so the travel is
+     stretched (-25% to 125%) to leave it fully night at 0 and fully day at 100 */
+  --cut: calc(var(--pos) * 1.5 - 25%);
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--sky); height: var(--sky);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(10, 61, 107, .16);
+}
+.sky { position: absolute; inset: 0; }
+.sky > * { position: absolute; }
+
+/* day: a pale morning sky, a glowing sun, slow clouds */
+.sky--day {
+  background:
+    radial-gradient(circle at 11% 33%, rgba(255, 244, 210, .9), transparent 26%),
+    linear-gradient(180deg, #A6D4FA 0%, #CBE5FB 55%, #EAF5FE 100%);
+}
+.sky__sun {
+  left: 2%; top: 24.5%;
+  width: 18%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFCEF 0 30%, #FFE7A1 31% 40%, rgba(255, 231, 161, .45) 42%, rgba(255, 231, 161, 0) 70%);
+  animation: sun-glow 5s ease-in-out infinite;
+}
+@keyframes sun-glow { 50% { scale: 1.08; } }
+.sky__cloud { fill: #fff; filter: drop-shadow(0 6px 10px rgba(11, 95, 165, .12)); animation: drift 11s ease-in-out infinite alternate; }
+.sky__cloud.c1 { left: 1%;  top: 53%; width: 21%; }
+.sky__cloud.c2 { left: 10%; top: 73%; width: 14%; opacity: .85; animation-duration: 14s; animation-delay: -5s; }
+.sky__cloud.c3 { right: 3%; top: 28%; width: 18%; animation-duration: 13s; animation-delay: -3s; }
+@keyframes drift { from { translate: -6% 0; } to { translate: 10% 0; } }
+
+/* night: deep blue, a pink moon (brand pink), twinkling stars */
+.sky--night {
+  /* night fades in across a wide band instead of starting at a hard edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--cut) - 25%), #000 calc(var(--cut) + 25%));
+          mask-image: linear-gradient(90deg, transparent calc(var(--cut) - 25%), #000 calc(var(--cut) + 25%));
+  background:
+    radial-gradient(circle at 89.5% 58%, rgba(251, 220, 230, .28), transparent 22%),
+    linear-gradient(180deg, #0A1C35 0%, #11305A 65%, #1A4378 100%);
+}
+.sky__moon {
+  right: 5%; top: 52.5%;
+  width: 11%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 65%, #FFF1F5, #FBDCE6 60%, #F2B9CC);
+  /* bite out of the top left makes the crescent */
+  -webkit-mask: radial-gradient(circle at 26% 30%, transparent 46%, #000 47%);
+          mask: radial-gradient(circle at 26% 30%, transparent 46%, #000 47%);
+}
+.sky__star {
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .8);
+  animation: twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--t);
+}
+.sky__sparkle { fill: #fff; animation: twinkle 4s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255,255,255,.8)); }
+.sky__sparkle.k1 { left: 23%; top: 21%; width: 3.6%; }
+.sky__sparkle.k2 { left: 75%; top: 71%; width: 3%; animation-delay: -2s; }
+@keyframes twinkle { 50% { opacity: .25; scale: .7; } }
+
+.daynight__phone { width: var(--phone-w); z-index: 1; }
+.daynight__screen { position: relative; overflow: hidden; border-radius: 37px; }
+.daynight__screen img { display: block; border-radius: 0; }
+.daynight__dark { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--pos)); }
+.daynight__handle {
+  position: absolute; top: 0; bottom: 0;
+  left: var(--pos);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(10, 61, 107, .35);
+  pointer-events: none;
+}
+.daynight__knob {
+  position: absolute; left: 50%; top: 50%;
+  display: grid; place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(10, 61, 107, .28);
+  transform: translate(-50%, -50%);
+  transition: scale .25s var(--ease);
+}
+.daynight__knob svg { width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* an invisible slider over the whole screen does the dragging, so touch,
+   mouse and keyboard all work; its thumb is a sliver so the value follows the finger */
+.daynight__range {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none; appearance: none;
+}
+.daynight__range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100vh; }
+.daynight__range::-moz-range-thumb { width: 2px; height: 100vh; border: 0; }
+.daynight__screen:hover .daynight__knob,
+.daynight:has(.daynight__range:active) .daynight__knob { scale: 1.1; }
+.daynight:has(.daynight__range:focus-visible) .daynight__knob { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Light / Dark switch under the phone */
+.daynight__switch {
+  display: flex;
+  width: max-content;
+  margin: 34px auto 0;
+  padding: 6px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.daynight__switch button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px;
+  border: 0; border-radius: 999px;
+  background: transparent;
+  font: inherit; font-weight: 600; font-size: 16px;
+  color: var(--body);
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.daynight__switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.daynight__switch [data-mode="night"] svg { fill: currentColor; stroke: none; }
+.daynight__switch button:hover { color: var(--navy); }
+.daynight__switch [data-mode="day"][aria-pressed="true"] { background: var(--chip); color: var(--blue); }
+.daynight__switch [data-mode="night"][aria-pressed="true"] { background: var(--night); color: #fff; }
+
+/* ---------- Final CTA ---------- */
+.final { text-align: center; }
+.final__inner { display: flex; flex-direction: column; align-items: center; }
+.final__inner .lead { margin-bottom: 34px; }
+.final__buddy { width: 200px; height: 200px; margin-bottom: -6px; }
+
+/* ---------- Footer ---------- */
+.footer__bar {
+  padding: 34px 24px;
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 30px;
+  padding-bottom: 40px;
+  font-size: 15px;
+}
+.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 500; color: var(--navy); }
+.footer__links a { white-space: nowrap; }
+.footer__links a:hover { color: var(--accent); }
+
+/* ---------- Scroll reveal ---------- */
+/* An animation, not a transition, so it never takes over an element's own
+   hover transitions (the feature cards' lift and shadow). "backwards" only
+   holds the start pose during the delay; afterwards normal styles apply. */
+.js .reveal { opacity: 0; }
+.js .reveal.is-visible { opacity: 1; animation: reveal-up .8s var(--ease) backwards; }
+.cards .reveal:nth-child(3n+2) { animation-delay: .1s; }
+.cards .reveal:nth-child(3n+3) { animation-delay: .2s; }
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero__grid { grid-template-columns: 1fr; text-align: center; }
+  .hero__copy { display: flex; flex-direction: column; align-items: center; }
+  .cta-row { justify-content: center; }
+  .mini-stats { justify-content: center; }
+  .hero__art { height: 600px; max-width: 560px; width: 100%; margin: 0 auto; }
+  .drinks { gap: 18px; padding: 26px 0 28px; }
+  .marquee {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .showcase, .showcase--flip { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+  .showcase--flip .showcase__art { order: 0; }
+  .showcase__copy { display: flex; flex-direction: column; align-items: center; }
+  .showcase__art { min-height: 640px; max-width: 600px; width: 100%; margin: 0 auto; }
+  .showcase__art .phone { width: 280px; }
+  .blob--lg { width: 500px; height: 500px; }
+  .step { left: 50%; transform: translateX(-50%); }
+  .showcase + .showcase { margin-top: 70px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .nav__links { display: none; }
+  .nav__inner { height: 66px; }
+  .wordmark { font-size: 22px; }
+  .wordmark img { width: 30px; height: 30px; }
+  .hero { padding-top: 20px; }
+  .hero__art { height: 500px; }
+  .blob { width: 380px; height: 380px; }
+  .phone { width: 210px; border-radius: 36px; padding: 8px; }
+  .phone img { border-radius: 29px; }
+  .phone--front { left: 6%; }
+  .phone--back { right: 0; }
+  .toast { padding: 9px 16px 9px 9px; }
+  .toast strong { font-size: 15px; }
+  .toast small { font-size: 12px; }
+  .toast .icon-chip { width: 34px; height: 34px; }
+  .toast--1 { top: 64%; }
+  .toast--2 { top: 6%; }
+  .buddy-bubble { width: 120px; height: 120px; bottom: 0; }
+  /* three even columns with hairline dividers, captions wrap evenly */
+  .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; width: 100%; max-width: 360px; margin-top: 36px; }
+  .mini-stats li { align-items: center; padding: 0 10px; }
+  .mini-stats li + li { border-left: 1px solid rgba(10, 61, 107, .12); }
+  .mini-stats strong { font-size: 20px; }
+  .mini-stats span { font-size: 13px; line-height: 1.35; margin-top: 3px; text-wrap: balance; }
+  .section { padding: 64px 0; }
+  .showcase + .showcase { margin-top: 36px; }
+  .cards { grid-template-columns: 1fr; }
+  .showcase__art { min-height: 480px; }
+  .final { padding-top: 36px; }
+  .final__buddy { width: 170px; height: 170px; }
+  .showcase__art .phone { width: 220px; }
+  .blob--sm { width: 330px; height: 330px; }
+  .blob--lg { width: 360px; height: 360px; }
+  .float-card { padding: 8px 14px 8px 8px; gap: 9px; border-radius: 16px; }
+  .float-card strong { font-size: 14px; }
+  .float-card small { font-size: 12px; }
+  .float-card .icon-chip { width: 34px; height: 34px; }
+  .float-card .icon-chip svg { width: 18px; height: 18px; }
+  .float-buddy { width: 110px; height: 110px; }
+  .moods { --card: 220px; gap: 10px; }
+  .mood { padding: 22px 12px; }
+  .mood__circle { width: 160px; height: 160px; }
+  .mood figcaption strong { font-size: 21px; }
+  .mood figcaption span { font-size: 14px; }
+  .moods-dots { gap: 6px; }
+  .daynight { --phone-w: 236px; --sky: 360px; min-height: 540px; margin-top: 10px; }
+  .daynight .daynight__phone { width: var(--phone-w); }
+  .sky__sun { left: 0%; top: 31%; width: 15%; }
+  .sky__moon { right: 3%; top: 57%; width: 9%; }
+  .sky--night { background: radial-gradient(circle at 92.5% 61.5%, rgba(251, 220, 230, .28), transparent 20%), linear-gradient(180deg, #0A1C35 0%, #11305A 65%, #1A4378 100%); }
+  .daynight__screen { border-radius: 29px; }
+  .daynight__knob { width: 42px; height: 42px; }
+  .footer__inner { flex-direction: column; text-align: center; }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaterBuddy: the hydration tracker with a buddy</title>
+  <meta name="description" content="WaterBuddy is a friendly drink tracker for Android. Log any drink in one tap, keep your streak, level up, and watch Buddy cheer you on. Coming soon to Google Play.">
+  <meta name="theme-color" content="#F2F8FE">
+
+  <!-- Link previews (WhatsApp, Instagram, X, iMessage...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WaterBuddy: Sip. Log. Glow.">
+  <meta property="og:description" content="A friendly hydration tracker with a Buddy who reacts to how well you drink. Coming soon to Google Play.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top">
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="wordmark" aria-label="WaterBuddy home">
+        <img src="assets/buddy/buddy.webp" alt="" width="36" height="36">
+        WaterBuddy
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#buddy">Meet Buddy</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a class="pill pill--nav js-play" href="#get">Coming soon</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="tag tag--pink reveal">Coming soon to Android</span>
+          <h1 class="headline reveal">Sip.<br>Log.<br><span class="accent">Glow.</span></h1>
+          <p class="lead reveal">Your cute little hydration buddy that tracks every glass and cheers you on, sip after sip.</p>
+
+          <div class="cta-row reveal" id="get">
+            <a class="play-badge js-play" href="#get" aria-disabled="true">
+              <svg class="play-badge__logo" viewBox="0 0 24 26" aria-hidden="true">
+                <path d="M1.2.6 13.6 13 1.2 25.4A1.9 1.9 0 0 1 .5 24V2C.5 1.4.8.9 1.2.6Z" fill="#00D7FE"/>
+                <path d="m17.8 8.8-4.2 4.2-12.4-12.4c.6-.4 1.4-.4 2.1 0l14.5 8.2Z" fill="#32F07A"/>
+                <path d="M17.8 17.2 3.3 25.4c-.7.4-1.5.4-2.1 0L13.6 13l4.2 4.2Z" fill="#FF3A44"/>
+                <path d="m22.6 14.5-4.8 2.7-4.2-4.2 4.2-4.2 4.8 2.7c1.2.7 1.2 2.3 0 3Z" fill="#FFD400"/>
+              </svg>
+              <span class="play-badge__text">
+                <small class="js-play-small">Coming soon on</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+            <a class="pill pill--ghost" href="https://www.instagram.com/my_waterbuddy/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+              Follow @my_waterbuddy
+            </a>
+          </div>
+
+          <ul class="mini-stats reveal" aria-label="Highlights">
+            <li><strong>1 tap</strong><span>to log a drink</span></li>
+            <li><strong>Any drink</strong><span>water, coffee, tea &amp; more</span></li>
+            <li><strong>11 moods</strong><span>Buddy reacts to you</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="blob"></div>
+          <span class="dot dot--1"></span><span class="dot dot--2"></span><span class="dot dot--3"></span>
+
+          <div class="phone phone--back">
+            <img src="assets/screens/journal.webp" alt="" width="540" height="1136">
+          </div>
+          <div class="phone phone--front">
+            <img src="assets/screens/home.webp" alt="" width="540" height="1136">
+          </div>
+
+          <div class="toast toast--1">
+            <span class="icon-chip"><svg class="solid" viewBox="0 0 18 20"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z"/></svg></span>
+            <span><strong>400 ml</strong><small>Water logged</small></span>
+          </div>
+          <div class="toast toast--2">
+            <span class="icon-chip icon-chip--pink"><svg class="solid" viewBox="0 0 16 18"><path d="M0 11C0 9.25.42 7.69 1.25 6.33 2.08 4.96 3 3.81 4 2.88 5 1.94 5.92 1.23 6.75.74 7.58.25 8 0 8 0v3.3c0 .62.21 1.1.63 1.46.41.36.88.54 1.4.54.28 0 .55-.06.81-.18.26-.11.5-.31.71-.57L12 4c1.2.7 2.17 1.67 2.9 2.91C15.63 8.15 16 9.52 16 11c0 1.47-.36 2.8-1.08 4.01a7.9 7.9 0 0 1-2.82 2.86c.28-.4.5-.84.66-1.31.16-.48.24-.98.24-1.51 0-.67-.13-1.3-.38-1.89a4.9 4.9 0 0 0-1.07-1.59L8 8.1l-3.53 3.48c-.48.48-.85 1.01-1.1 1.6-.25.58-.37 1.2-.37 1.87 0 .53.08 1.04.24 1.51.16.48.38.91.66 1.31a7.9 7.9 0 0 1-2.82-2.86C.36 13.8 0 12.47 0 11Zm8-.1 2.13 2.08c.28.28.5.6.65.95.15.35.22.73.22 1.12 0 .82-.29 1.51-.88 2.09C9.54 17.71 8.83 18 8 18s-1.54-.29-2.13-.86A2.8 2.8 0 0 1 5 15.05c0-.38.08-.75.23-1.11.15-.36.36-.68.65-.96L8 10.9Z"/></svg></span>
+            <span><strong>7 day streak</strong><small>Keep it going!</small></span>
+          </div>
+
+          <button class="buddy-bubble js-buddy" type="button" aria-label="Say hi to Buddy">
+            <img src="assets/buddy/idle.webp" alt="" width="288" height="288" data-idle="assets/buddy/idle.webp" data-tap="assets/buddy/jelly-tap.webp">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DRINKS MARQUEE ============ -->
+    <section class="drinks" aria-label="Drinks you can track">
+      <div class="drinks__intro">
+        <p class="drinks__title">Every sip <span class="accent">counts.</span></p>
+        <p class="drinks__sub">10 drinks, one daily goal</p>
+      </div>
+      <div class="marquee">
+        <div class="marquee__track">
+          <ul class="marquee__list">
+            <li class="drink"><svg aria-hidden="true" viewBox="0 0 18 20" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/></svg>Water</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M17 8H3V15C3 18.3137 5.68629 21 9 21H11C14.3137 21 17 18.3137 17 15V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9H18.5C20.433 9 22 10.567 22 12.5C22 14.433 20.433 16 18.5 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Coffee</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M17 8H3V15C3 18.3137 5.68629 21 9 21H11C14.3137 21 17 18.3137 17 15V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9H18.5C20.433 9 22 10.567 22 12.5C22 14.433 20.433 16 18.5 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="12" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tea</li><li class="drink"><svg aria-hidden="true" viewBox="0 -5 18 25" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/><path d="M8 14L10.6 -3.2L14.6 -4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Juice</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M9.5 2H14.5V4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2V4.5L6 10V20C6 21.1 6.9 22 8 22H16C17.1 22 18 21.1 18 20V10L14.5 4.5H9.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 4.5L13 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5C12 13.5 9.75 16 9.75 17.4C9.75 18.65 10.75 19.5 12 19.5C13.25 19.5 14.25 18.65 14.25 17.4C14.25 16 12 13.5 12 13.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Milk</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 18 20" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/><circle cx="7" cy="14.6" r="1.75" fill="currentColor"/><circle cx="11" cy="11.7" r="1.3" fill="currentColor"/><circle cx="8.3" cy="9.6" r="0.95" fill="currentColor"/></svg>Sparkling water</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 11H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11H19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11C6.5 8.2 9 6.5 12 6.5C15 6.5 17.5 8.2 17.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5L14 2H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Smoothie</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="4" rx="1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 6H17.5L16.6 20.2C16.53 21.21 15.69 22 14.67 22H9.33C8.31 22 7.47 21.21 7.4 20.2L6.5 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shake</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 9H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9C7 7.9 7.9 7 9 7H15C16.1 7 17 7.9 17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 7L14.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="14.5" r="1" fill="currentColor"/><circle cx="13.5" cy="17" r="1" fill="currentColor"/></svg>Soda</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 4C7 2.9 7.9 2 9 2H15C16.1 2 17 2.9 17 4V20C17 21.1 16.1 22 15 22H9C7.9 22 7 21.1 7 20V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.9 8.3L10.6 12.2H13.4L11.1 16.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Energy drink</li>
+          </ul>
+          <ul class="marquee__list" aria-hidden="true">
+            <li class="drink"><svg aria-hidden="true" viewBox="0 0 18 20" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/></svg>Water</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M17 8H3V15C3 18.3137 5.68629 21 9 21H11C14.3137 21 17 18.3137 17 15V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9H18.5C20.433 9 22 10.567 22 12.5C22 14.433 20.433 16 18.5 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Coffee</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M17 8H3V15C3 18.3137 5.68629 21 9 21H11C14.3137 21 17 18.3137 17 15V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9H18.5C20.433 9 22 10.567 22 12.5C22 14.433 20.433 16 18.5 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="12" width="4" height="4" rx="0.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tea</li><li class="drink"><svg aria-hidden="true" viewBox="0 -5 18 25" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/><path d="M8 14L10.6 -3.2L14.6 -4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Juice</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M9.5 2H14.5V4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2V4.5L6 10V20C6 21.1 6.9 22 8 22H16C17.1 22 18 21.1 18 20V10L14.5 4.5H9.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 4.5L13 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5C12 13.5 9.75 16 9.75 17.4C9.75 18.65 10.75 19.5 12 19.5C13.25 19.5 14.25 18.65 14.25 17.4C14.25 16 12 13.5 12 13.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Milk</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 18 20" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/><circle cx="7" cy="14.6" r="1.75" fill="currentColor"/><circle cx="11" cy="11.7" r="1.3" fill="currentColor"/><circle cx="8.3" cy="9.6" r="0.95" fill="currentColor"/></svg>Sparkling water</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 11H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11H19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11C6.5 8.2 9 6.5 12 6.5C15 6.5 17.5 8.2 17.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5L14 2H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Smoothie</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="4" rx="1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 6H17.5L16.6 20.2C16.53 21.21 15.69 22 14.67 22H9.33C8.31 22 7.47 21.21 7.4 20.2L6.5 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shake</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 9H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9C7 7.9 7.9 7 9 7H15C16.1 7 17 7.9 17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 7L14.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="14.5" r="1" fill="currentColor"/><circle cx="13.5" cy="17" r="1" fill="currentColor"/></svg>Soda</li><li class="drink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 4C7 2.9 7.9 2 9 2H15C16.1 2 17 2.9 17 4V20C17 21.1 16.1 22 15 22H9C7.9 22 7 21.1 7 20V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.9 8.3L10.6 12.2H13.4L11.1 16.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Energy drink</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="tag">Features</span>
+          <h2 class="h2">Small sips. <span class="accent">Big habit.</span></h2>
+          <p class="lead">Everything you need to drink enough, and nothing that gets in the way.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <span class="icon-chip"><svg class="solid" viewBox="0 0 18 20"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z"/></svg></span>
+            <h3>One-tap logging</h3>
+            <p>Add your usual glass with a single tap, or log straight from a reminder without even opening the app.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-chip icon-chip--pink"><svg class="solid" viewBox="0 0 16 18"><path d="M0 11C0 9.25.42 7.69 1.25 6.33 2.08 4.96 3 3.81 4 2.88 5 1.94 5.92 1.23 6.75.74 7.58.25 8 0 8 0v3.3c0 .62.21 1.1.63 1.46.41.36.88.54 1.4.54.28 0 .55-.06.81-.18.26-.11.5-.31.71-.57L12 4c1.2.7 2.17 1.67 2.9 2.91C15.63 8.15 16 9.52 16 11c0 1.47-.36 2.8-1.08 4.01a7.9 7.9 0 0 1-2.82 2.86c.28-.4.5-.84.66-1.31.16-.48.24-.98.24-1.51 0-.67-.13-1.3-.38-1.89a4.9 4.9 0 0 0-1.07-1.59L8 8.1l-3.53 3.48c-.48.48-.85 1.01-1.1 1.6-.25.58-.37 1.2-.37 1.87 0 .53.08 1.04.24 1.51.16.48.38.91.66 1.31a7.9 7.9 0 0 1-2.82-2.86C.36 13.8 0 12.47 0 11Zm8-.1 2.13 2.08c.28.28.5.6.65.95.15.35.22.73.22 1.12 0 .82-.29 1.51-.88 2.09C9.54 17.71 8.83 18 8 18s-1.54-.29-2.13-.86A2.8 2.8 0 0 1 5 15.05c0-.38.08-.75.23-1.11.15-.36.36-.68.65-.96L8 10.9Z"/></svg></span>
+            <h3>Streaks &amp; levels</h3>
+            <p>Hit your daily goal to grow your streak and climb 16 levels, from Hydration Rookie all the way to Legend of the Waters.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-chip"><svg class="solid" viewBox="0 0 19 24"><path d="M0 19.8333V17.5H2.33333V9.33333C2.33333 7.71944 2.81944 6.28542 3.79167 5.03125C4.76389 3.77708 6.02778 2.95556 7.58333 2.56667V1.75C7.58333 1.26389 7.75347 0.850694 8.09375 0.510417C8.43403 0.170139 8.84722 0 9.33333 0C9.81944 0 10.2326 0.170139 10.5729 0.510417C10.9132 0.850694 11.0833 1.26389 11.0833 1.75V2.56667C12.6389 2.95556 13.9028 3.77708 14.875 5.03125C15.8472 6.28542 16.3333 7.71944 16.3333 9.33333V17.5H18.6667V19.8333H0ZM9.33333 23.3333C8.69167 23.3333 8.14236 23.1049 7.68542 22.6479C7.22847 22.191 7 21.6417 7 21H11.6667C11.6667 21.6417 11.4382 22.191 10.9812 22.6479C10.5243 23.1049 9.975 23.3333 9.33333 23.3333ZM4.66667 17.5H14V9.33333C14 8.05 13.5431 6.95139 12.6292 6.0375C11.7153 5.12361 10.6167 4.66667 9.33333 4.66667C8.05 4.66667 6.95139 5.12361 6.0375 6.0375C5.12361 6.95139 4.66667 8.05 4.66667 9.33333V17.5Z"/></svg></span>
+            <h3>Gentle reminders</h3>
+            <p>Nudges every hour or more, with quiet hours for sleep, and they can pause once today's goal is done.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-chip"><svg viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M4 20V10M10 20V4M16 20V13M21 20H3"/></svg></span>
+            <h3>Week &amp; month journal</h3>
+            <p>See your average intake, best day and goals hit at a glance, with every log listed by time.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-chip icon-chip--pink"><svg class="solid" viewBox="0 0 18 18"><path d="M9 18C6.5 18 4.375 17.125 2.625 15.375C0.875 13.625 0 11.5 0 9C0 6.5 0.875 4.375 2.625 2.625C4.375 0.875 6.5 0 9 0C9.23333 0 9.4625 0.00833333 9.6875 0.025C9.9125 0.0416667 10.1333 0.0666667 10.35 0.1C9.66667 0.583333 9.12083 1.2125 8.7125 1.9875C8.30417 2.7625 8.1 3.6 8.1 4.5C8.1 6 8.625 7.275 9.675 8.325C10.725 9.375 12 9.9 13.5 9.9C14.4167 9.9 15.2583 9.69583 16.025 9.2875C16.7917 8.87917 17.4167 8.33333 17.9 7.65C17.9333 7.86667 17.9583 8.0875 17.975 8.3125C17.9917 8.5375 18 8.76667 18 9C18 11.5 17.125 13.625 15.375 15.375C13.625 17.125 11.5 18 9 18ZM9 16C10.4667 16 11.7833 15.5958 12.95 14.7875C14.1167 13.9792 14.9667 12.925 15.5 11.625C15.1667 11.7083 14.8333 11.775 14.5 11.825C14.1667 11.875 13.8333 11.9 13.5 11.9C11.45 11.9 9.70417 11.1792 8.2625 9.7375C6.82083 8.29583 6.1 6.55 6.1 4.5C6.1 4.16667 6.125 3.83333 6.175 3.5C6.225 3.16667 6.29167 2.83333 6.375 2.5C5.075 3.03333 4.02083 3.88333 3.2125 5.05C2.40417 6.21667 2 7.53333 2 9C2 10.9333 2.68333 12.5833 4.05 13.95C5.41667 15.3167 7.06667 16 9 16Z"/></svg></span>
+            <h3>Light &amp; dark mode</h3>
+            <p>Easy on the eyes at midnight, bright and fresh in the morning. Switch with one tap in Settings.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-chip"><svg class="solid" viewBox="0 0 19 25"><path d="M9.375 25C8.6875 25 8.09896 24.7552 7.60938 24.2656C7.11979 23.776 6.875 23.1875 6.875 22.5H11.875C11.875 23.1875 11.6302 23.776 11.1406 24.2656C10.651 24.7552 10.0625 25 9.375 25ZM4.375 21.25V18.75H14.375V21.25H4.375ZM4.6875 17.5C3.25 16.6458 2.10938 15.5 1.26562 14.0625C0.421875 12.625 0 11.0625 0 9.375C0 6.77083 0.911458 4.55729 2.73438 2.73438C4.55729 0.911458 6.77083 0 9.375 0C11.9792 0 14.1927 0.911458 16.0156 2.73438C17.8385 4.55729 18.75 6.77083 18.75 9.375C18.75 11.0625 18.3281 12.625 17.4844 14.0625C16.6406 15.5 15.5 16.6458 14.0625 17.5H4.6875ZM5.4375 15H13.3125C14.25 14.3333 14.974 13.5104 15.4844 12.5312C15.9948 11.5521 16.25 10.5 16.25 9.375C16.25 7.45833 15.5833 5.83333 14.25 4.5C12.9167 3.16667 11.2917 2.5 9.375 2.5C7.45833 2.5 5.83333 3.16667 4.5 4.5C3.16667 5.83333 2.5 7.45833 2.5 9.375C2.5 10.5 2.75521 11.5521 3.26562 12.5312C3.77604 13.5104 4.5 14.3333 5.4375 15Z"/></svg></span>
+            <h3>Buddy's tips</h3>
+            <p>A fresh &ldquo;Did you know?&rdquo; fact every few hours. Funny, but always true.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOWCASE ============ -->
+    <section class="section section--tint">
+      <div class="container container--wide">
+        <div class="showcase scene">
+          <div class="showcase__art">
+            <div class="blob blob--lg"></div>
+            <div class="phone tilt-l"><img src="assets/screens/log-drink.webp" alt="The Log a drink sheet: pick a drink and a quick amount from 150 to 500 ml" width="540" height="1136" loading="lazy"></div>
+            <div class="float-card fc--1" aria-hidden="true"><span class="icon-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M17 8H3V15C3 18.3137 5.68629 21 9 21H11C14.3137 21 17 18.3137 17 15V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 9H18.5C20.433 9 22 10.567 22 12.5C22 14.433 20.433 16 18.5 16H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Coffee</strong><small>250 ml logged</small></span></div>
+            <div class="float-card fc--2" aria-hidden="true"><span class="icon-chip icon-chip--pink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 9H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9C7 7.9 7.9 7 9 7H15C16.1 7 17 7.9 17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 7L14.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="14.5" r="1" fill="currentColor"/><circle cx="13.5" cy="17" r="1" fill="currentColor"/></svg></span><span><strong>Soda</strong><small>330 ml logged</small></span></div>
+            <div class="float-card fc--3" aria-hidden="true"><span class="icon-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 11H18L16.6 20.2C16.45 21.25 15.55 22 14.5 22H9.5C8.45 22 7.55 21.25 7.4 20.2L6 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11H19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11C6.5 8.2 9 6.5 12 6.5C15 6.5 17.5 8.2 17.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5L14 2H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Smoothie</strong><small>350 ml logged</small></span></div>
+          </div>
+          <div class="showcase__copy">
+            <span class="step" aria-hidden="true">01</span>
+            <h2 class="h2">Log it. <span class="accent">Any drink.</span></h2>
+            <p class="lead">Water, coffee, a smoothie or a soda: pick a drink, pick an amount, done. Save your favourite size as a quick-add and logging takes one tap.</p>
+          </div>
+        </div>
+
+        <div class="showcase showcase--flip scene">
+          <div class="showcase__art">
+            <div class="blob blob--lg blob--pink"></div>
+            <div class="phone tilt-r"><img src="assets/screens/level-up.webp" alt="A Level up card: Level 5, You're now the Aqua Surfer, 23 goal days so far" width="540" height="1136" loading="lazy"></div>
+            <div class="float-card fc--4" aria-hidden="true"><span class="icon-chip icon-chip--pink"><svg aria-hidden="true" viewBox="0 0 30 29" fill="none"><path d="M5.7375 28.5L8.175 17.9625L0 10.875L10.8 9.9375L15 0L19.2 9.9375L30 10.875L21.825 17.9625L24.2625 28.5L15 22.9125L5.7375 28.5Z" fill="currentColor"/></svg></span><span><strong>Level 5</strong><small>Aqua Surfer</small></span></div>
+            <div class="float-card fc--5" aria-hidden="true"><span class="icon-chip icon-chip--pink"><svg aria-hidden="true" viewBox="0 0 16 18" fill="none"><path d="M0 11C0 9.25 0.416667 7.69167 1.25 6.325C2.08333 4.95833 3 3.80833 4 2.875C5 1.94167 5.91667 1.22917 6.75 0.7375C7.58333 0.245833 8 0 8 0V3.3C8 3.91667 8.20833 4.40417 8.625 4.7625C9.04167 5.12083 9.50833 5.3 10.025 5.3C10.3083 5.3 10.5792 5.24167 10.8375 5.125C11.0958 5.00833 11.3333 4.81667 11.55 4.55L12 4C13.2 4.7 14.1667 5.67083 14.9 6.9125C15.6333 8.15417 16 9.51667 16 11C16 12.4667 15.6417 13.8042 14.925 15.0125C14.2083 16.2208 13.2667 17.175 12.1 17.875C12.3833 17.475 12.6042 17.0375 12.7625 16.5625C12.9208 16.0875 13 15.5833 13 15.05C13 14.3833 12.875 13.7542 12.625 13.1625C12.375 12.5708 12.0167 12.0417 11.55 11.575L8 8.1L4.475 11.575C3.99167 12.0583 3.625 12.5917 3.375 13.175C3.125 13.7583 3 14.3833 3 15.05C3 15.5833 3.07917 16.0875 3.2375 16.5625C3.39583 17.0375 3.61667 17.475 3.9 17.875C2.73333 17.175 1.79167 16.2208 1.075 15.0125C0.358333 13.8042 0 12.4667 0 11ZM8 10.9L10.125 12.975C10.4083 13.2583 10.625 13.575 10.775 13.925C10.925 14.275 11 14.65 11 15.05C11 15.8667 10.7083 16.5625 10.125 17.1375C9.54167 17.7125 8.83333 18 8 18C7.16667 18 6.45833 17.7125 5.875 17.1375C5.29167 16.5625 5 15.8667 5 15.05C5 14.6667 5.075 14.2958 5.225 13.9375C5.375 13.5792 5.59167 13.2583 5.875 12.975L8 10.9Z" fill="currentColor"/></svg></span><span><strong>12 day streak</strong><small>Keep it burning!</small></span></div>
+            <div class="float-buddy" aria-hidden="true"><img src="assets/buddy/happy-dance.webp" alt="" width="288" height="288" loading="lazy"></div>
+          </div>
+          <div class="showcase__copy">
+            <span class="step" aria-hidden="true">02</span>
+            <h2 class="h2">Hit your goal. <span class="accent">Level up.</span></h2>
+            <p class="lead">Every day you reach your goal counts. Climb 16 levels, unlock new titles and keep your streak burning. Buddy celebrates every single one.</p>
+          </div>
+        </div>
+
+        <div class="showcase scene">
+          <div class="showcase__art">
+            <div class="blob blob--lg"></div>
+            <div class="phone tilt-l"><img src="assets/screens/journal.webp" alt="The Journal: weekly bar chart, 2,600 ml average a day, best day Friday, 4 of 7 goals hit" width="540" height="1136" loading="lazy"></div>
+            <div class="float-card fc--6" aria-hidden="true"><span class="icon-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20V13M21 20H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>2,600 ml</strong><small>daily average</small></span></div>
+            <div class="float-card fc--7" aria-hidden="true"><span class="icon-chip icon-chip--pink"><svg aria-hidden="true" viewBox="0 0 30 29" fill="none"><path d="M5.7375 28.5L8.175 17.9625L0 10.875L10.8 9.9375L15 0L19.2 9.9375L30 10.875L21.825 17.9625L24.2625 28.5L15 22.9125L5.7375 28.5Z" fill="currentColor"/></svg></span><span><strong>Friday</strong><small>best day, 3.2 L</small></span></div>
+            <div class="float-card fc--8" aria-hidden="true"><span class="icon-chip"><svg aria-hidden="true" class="solid" viewBox="0 0 18 20" fill="none"><path d="M8.1 7C7.18333 7 6.28333 7.12917 5.4 7.3875C4.51667 7.64583 3.7 8.03333 2.95 8.55L4 18H14L15.1 8H14.4C13.7667 8 13.1917 7.95417 12.675 7.8625C12.1583 7.77083 11.45 7.59167 10.55 7.325C10.1667 7.20833 9.76667 7.125 9.35 7.075C8.93333 7.025 8.51667 7 8.1 7ZM2.7 6.375C3.55 5.925 4.42917 5.58333 5.3375 5.35C6.24583 5.11667 7.175 5 8.125 5C8.625 5 9.12083 5.03333 9.6125 5.1C10.1042 5.16667 10.5917 5.26667 11.075 5.4C11.9083 5.63333 12.5458 5.79167 12.9875 5.875C13.4292 5.95833 13.9 6 14.4 6H15.325L15.75 2H2.25L2.7 6.375ZM3.975 20C3.45833 20 3.0125 19.8333 2.6375 19.5C2.2625 19.1667 2.05 18.7417 2 18.225L0 0H18L16 18.225C15.95 18.7417 15.7375 19.1667 15.3625 19.5C14.9875 19.8333 14.5417 20 14.025 20H3.975ZM8.1 18C8.51667 18 8.93333 18 9.35 18C9.76667 18 10.1667 18 10.55 18C11.45 18 12.1458 18 12.6375 18C13.1292 18 13.5833 18 14 18H4C4.23333 18 4.74583 18 5.5375 18C6.32917 18 7.18333 18 8.1 18Z" fill="currentColor"/></svg></span><span><strong>4 of 7</strong><small>goals hit this week</small></span></div>
+          </div>
+          <div class="showcase__copy">
+            <span class="step" aria-hidden="true">03</span>
+            <h2 class="h2">Look back. <span class="accent">Glow up.</span></h2>
+            <p class="lead">Your Journal shows the week or month in water: your average, your best day, and how this week compares to the last.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEET BUDDY ============ -->
+    <section class="section" id="buddy">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="tag tag--pink">Say hi!</span>
+          <h2 class="h2">Meet <span class="accent">Buddy.</span></h2>
+          <p class="lead">Your tiny hydration sidekick. Buddy reacts to how well you drink: happy when you're on track, a little thirsty when you forget, and over the moon when you hit your goal.</p>
+        </div>
+      </div>
+
+      <div class="moods-wrap reveal">
+        <div class="moods" role="region" aria-label="Buddy's reactions" tabindex="0">
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/idle.webp" data-anim="assets/buddy/idle.webp" alt="Buddy floating calmly and smiling" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Chill</strong><span>On track and feeling fresh</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle mood__circle--pink"><img src="assets/buddy/still/hop.webp" data-anim="assets/buddy/hop.webp" alt="Buddy hopping up and down" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Hop hop</strong><span>A sip just landed</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/happy-dance.webp" data-anim="assets/buddy/happy-dance.webp" alt="Buddy dancing with his arms up in a shower of confetti" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Happy dance</strong><span>Goal reached, party time</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle mood__circle--pink"><img src="assets/buddy/still/level-up.webp" data-anim="assets/buddy/level-up.webp" alt="Buddy leaping up and celebrating in a burst of light" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Level up!</strong><span>A brand new title unlocked</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/jelly-tap.webp" data-anim="assets/buddy/jelly-tap.webp" alt="Buddy wobbling like jelly after being tapped" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Boop!</strong><span>Tap him and he jiggles</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle mood__circle--pink"><img src="assets/buddy/still/shocked.webp" data-anim="assets/buddy/shocked.webp" alt="Buddy gasping in surprise with his hands up" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Shocked</strong><span>Wait, no water yet?!</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/angry.webp" data-anim="assets/buddy/angry.webp" alt="Grumpy Buddy with crossed arms and blue flames around him" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Grumpy</strong><span>One reminder ignored too many</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle mood__circle--pink"><img src="assets/buddy/still/sad.webp" data-anim="assets/buddy/sad.webp" alt="Buddy slumped in a puddle with teary eyes" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Aww</strong><span>The streak slipped away</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/thirsty.webp" data-anim="assets/buddy/thirsty.webp" alt="Thirsty Buddy melting into a puddle with a sad face" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>So thirsty</strong><span>Forgot to drink? He melts</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle mood__circle--pink"><img src="assets/buddy/still/revive.webp" data-anim="assets/buddy/revive.webp" alt="Buddy springing back to life in a splash, arms up and blowing bubbles" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Back to life</strong><span>One sip and he's back</span></figcaption>
+          </figure>
+          <figure class="mood">
+            <div class="mood__circle"><img src="assets/buddy/still/dried-up.webp" data-anim="assets/buddy/dried-up.webp" alt="Buddy dried up into a flat grey puddle" width="288" height="288" loading="lazy"></div>
+            <figcaption><strong>Dried up</strong><span>A whole day without a sip</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="moods-nav">
+          <button class="moods-nav__btn js-moods-prev" type="button" aria-label="Previous mood">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <div class="moods-dots js-moods-dots" role="tablist" aria-label="Choose a mood"></div>
+          <button class="moods-nav__btn js-moods-next" type="button" aria-label="Next mood">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DARK MODE BAND ============ -->
+    <section class="section section--tint" id="dark-mode">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="tag">Day &amp; night</span>
+          <h2 class="h2">Buddy has a <span class="accent">dark side.</span></h2>
+          <p class="lead">Late-night sipper? Turn on dark mode in Settings, and checking in on Buddy at midnight is easy on the eyes. Drag across the phone to see both.</p>
+        </div>
+
+        <!-- Before/after wipe: the light screen underneath, the dark one on top,
+             clipped at --pos. The circle behind splits into day and night with it. -->
+        <div class="daynight reveal">
+          <!-- two full skies stacked; the night one is clipped at the same line as the screen -->
+          <div class="daynight__sky" aria-hidden="true">
+            <div class="sky sky--day">
+              <span class="sky__sun"></span>
+              <svg class="sky__cloud c1" viewBox="0 0 120 60"><path d="M30 55a20 20 0 0 1-2-40 26 26 0 0 1 49-6 19 19 0 0 1 30 18 15 15 0 0 1-3 28Z"/></svg>
+              <svg class="sky__cloud c2" viewBox="0 0 120 60"><path d="M30 55a20 20 0 0 1-2-40 26 26 0 0 1 49-6 19 19 0 0 1 30 18 15 15 0 0 1-3 28Z"/></svg>
+              <svg class="sky__cloud c3" viewBox="0 0 120 60"><path d="M30 55a20 20 0 0 1-2-40 26 26 0 0 1 49-6 19 19 0 0 1 30 18 15 15 0 0 1-3 28Z"/></svg>
+            </div>
+            <div class="sky sky--night">
+              <span class="sky__moon"></span>
+              <i class="sky__star" style="--x:12%;--y:30%;--s:5px;--t:-.2s"></i>
+              <i class="sky__star" style="--x:20%;--y:52%;--s:3px;--t:-1.4s"></i>
+              <i class="sky__star" style="--x:8%;--y:64%;--s:4px;--t:-2.1s"></i>
+              <i class="sky__star" style="--x:17%;--y:78%;--s:3px;--t:-.8s"></i>
+              <i class="sky__star" style="--x:30%;--y:12%;--s:4px;--t:-1.9s"></i>
+              <i class="sky__star" style="--x:70%;--y:10%;--s:3px;--t:-.5s"></i>
+              <i class="sky__star" style="--x:88%;--y:27%;--s:5px;--t:-1.1s"></i>
+              <i class="sky__star" style="--x:86%;--y:40%;--s:3px;--t:-2.6s"></i>
+              <i class="sky__star" style="--x:90%;--y:75%;--s:3px;--t:-.3s"></i>
+              <i class="sky__star" style="--x:80%;--y:82%;--s:4px;--t:-1.6s"></i>
+              <i class="sky__star" style="--x:66%;--y:90%;--s:3px;--t:-2.3s"></i>
+              <i class="sky__star" style="--x:34%;--y:90%;--s:3px;--t:-1s"></i>
+              <svg class="sky__sparkle k1" viewBox="0 0 20 20"><path d="M10 0c.9 5.4 4.6 9.1 10 10-5.4.9-9.1 4.6-10 10-.9-5.4-4.6-9.1-10-10C5.4 9.1 9.1 5.4 10 0Z"/></svg>
+              <svg class="sky__sparkle k2" viewBox="0 0 20 20"><path d="M10 0c.9 5.4 4.6 9.1 10 10-5.4.9-9.1 4.6-10 10-.9-5.4-4.6-9.1-10-10C5.4 9.1 9.1 5.4 10 0Z"/></svg>
+            </div>
+          </div>
+          <div class="phone daynight__phone">
+            <div class="daynight__screen">
+              <img src="assets/screens/home.webp" alt="WaterBuddy in light mode: Good evening, time for a sip? 2.1 of 2.5 litres" width="540" height="1136" loading="lazy">
+              <img class="daynight__dark" src="assets/screens/dark-home.webp" alt="WaterBuddy in dark mode: Goal reached, Buddy is full! 2.5 litres logged" width="540" height="1136" loading="lazy">
+              <div class="daynight__handle" aria-hidden="true">
+                <span class="daynight__knob"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+              </div>
+              <input class="daynight__range js-dn-range" type="range" min="0" max="100" value="50" aria-label="Wipe between light and dark mode">
+            </div>
+          </div>
+        </div>
+
+        <div class="daynight__switch" role="group" aria-label="Show light or dark mode">
+          <button class="js-dn" data-mode="day" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light
+          </button>
+          <button class="js-dn" data-mode="night" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>Dark
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section final">
+      <div class="container final__inner reveal">
+        <img class="final__buddy" src="assets/buddy/happy-dance.webp" alt="" width="288" height="288" loading="lazy">
+        <h2 class="h2">Ready to <span class="accent">glow?</span></h2>
+        <p class="lead">WaterBuddy is almost here. Follow along so you're the first to know when Buddy lands on Google Play.</p>
+        <div class="cta-row cta-row--center">
+          <a class="play-badge js-play" href="#get" aria-disabled="true">
+            <svg class="play-badge__logo" viewBox="0 0 24 26" aria-hidden="true">
+              <path d="M1.2.6 13.6 13 1.2 25.4A1.9 1.9 0 0 1 .5 24V2C.5 1.4.8.9 1.2.6Z" fill="#00D7FE"/>
+              <path d="m17.8 8.8-4.2 4.2-12.4-12.4c.6-.4 1.4-.4 2.1 0l14.5 8.2Z" fill="#32F07A"/>
+              <path d="M17.8 17.2 3.3 25.4c-.7.4-1.5.4-2.1 0L13.6 13l4.2 4.2Z" fill="#FF3A44"/>
+              <path d="m22.6 14.5-4.8 2.7-4.2-4.2 4.2-4.2 4.8 2.7c1.2.7 1.2 2.3 0 3Z" fill="#FFD400"/>
+            </svg>
+            <span class="play-badge__text">
+              <small class="js-play-small">Coming soon on</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+          <a class="pill pill--ghost" href="https://www.instagram.com/my_waterbuddy/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+            Follow @my_waterbuddy
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__bar">Level up your hydration game.</div>
+    <div class="container footer__inner">
+      <span class="wordmark wordmark--sm">
+        <img src="assets/buddy/buddy.webp" alt="" width="28" height="28">
+        WaterBuddy
+      </span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://www.instagram.com/my_waterbuddy/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:hello.waterbuddy@gmail.com">hello.waterbuddy@gmail.com</a>
+      </nav>
+      <small>&copy; <span class="js-year">2026</span> InuCode</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
