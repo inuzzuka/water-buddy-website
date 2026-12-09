@@ -4,7 +4,11 @@
    ========================================================== */
 
 :root {
-  color-scheme: light; /* dark mode, with its own colours, is near the bottom of this file */
+  /* Always "light dark", even in light mode: it tells phone browsers (and
+     in-app browsers like Discord's) that the site has its own dark design, so
+     they don't darken it themselves. The toggle decides which colours show;
+     dark mode is near the bottom of this file. */
+  color-scheme: light dark;
   --bg: #F2F8FE;
   --white: #FFFFFF;
   --navy: #0A3D6B;
@@ -1024,6 +1028,10 @@ button { font: inherit; }
 /* the day/night circle is already its own little sky; just deepen its shadow */
 [data-theme="dark"] .daynight__sky { box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
 [data-theme="dark"] .daynight__switch [data-mode="night"][aria-pressed="true"] { background: #2B5C93; }
+
+/* "light dark" above would give light mode a dark scrollbar on a device set
+   to dark, so light mode picks its own */
+:root:not([data-theme="dark"]) { scrollbar-color: #9CCBF5 #F2F8FE; }
 
 /* hero phones show the app's own light or dark screens to match */
 [data-theme="dark"] .theme-light,
